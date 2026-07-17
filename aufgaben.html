@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Aufgaben - IuK Verantwortung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f2e 100%);
+            color: #00ff88;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #00ff88, rgba(0, 255, 136, 0)),
+                radial-gradient(2px 2px at 60px 70px, #00ddff, rgba(0, 221, 255, 0)),
+                radial-gradient(1px 1px at 50px 50px, #ffd700, rgba(255, 215, 0, 0)),
+                radial-gradient(1px 1px at 130px 80px, #00ff88, rgba(0, 255, 136, 0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glowing grid */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(0, 255, 136, 0.05) 25%, rgba(0, 255, 136, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 136, 0.05) 75%, rgba(0, 255, 136, 0.05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(0, 255, 136, 0.05) 25%, rgba(0, 255, 136, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 136, 0.05) 75%, rgba(0, 255, 136, 0.05) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Large background goose */
+        .background-goose {
+            position: fixed;
+            bottom: -100px;
+            right: -150px;
+            font-size: 800px;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+            animation: goose-float 6s ease-in-out infinite;
+            color: #00ff88;
+            filter: drop-shadow(0 0 50px rgba(0, 255, 136, 0.8)) drop-shadow(0 0 100px rgba(0, 255, 136, 0.5));
+        }
+
+        @keyframes goose-float {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        @media (max-width: 1024px) {
+            .background-goose {
+                font-size: 600px;
+                bottom: -80px;
+                right: -120px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .background-goose {
+                font-size: 400px;
+                bottom: -50px;
+                right: -80px;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 221, 255, 0.3);
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 221, 255, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(0, 255, 136, 0.8), 0 0 60px rgba(0, 221, 255, 0.5); }
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #00ff88, #00ddff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #00ddff;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #00ff88, #00ddff);
+            border: none;
+            color: #0a0e27;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+            text-decoration: none;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+        }
+
+        /* Responsibilities list */
+        .responsibilities {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 221, 255, 0.1));
+            border: 2px solid #00ff88;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .responsibility-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 221, 255, 0.05));
+            border-left: 4px solid #00ddff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .responsibility-section:hover {
+            border-left-color: #00ff88;
+            transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(0, 221, 255, 0.2);
+        }
+
+        .responsibility-section h3 {
+            font-size: 1.3em;
+            color: #00ff88;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .responsibility-section ul {
+            list-style: none;
+            margin-left: 20px;
+        }
+
+        .responsibility-section li {
+            color: #00ddff;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .responsibility-section li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #00ff88;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat {
+            background: rgba(0, 255, 136, 0.05);
+            border: 2px solid #00ddff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #00ff88;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 3em;
+            }
+            .responsibilities {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            .subtitle {
+                font-size: 1em;
+            }
+            .responsibilities {
+                padding: 20px;
+            }
+            .responsibility-section {
+                padding: 15px;
+            }
+            .responsibility-section h3 {
+                font-size: 1.1em;
+            }
+            .stat {
+                min-width: 150px;
+                padding: 15px;
+            }
+            .stat-number {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Large background goose -->
+    <div class="background-goose">🦆</div>
+    
+    <div class="container">
+        <header>
+            <h1>💼 MEINE AUFGABEN</h1>
+            <p class="subtitle">▸ IuK VERANTWORTUNG ▸</p>
+        </header>
+
+        <a href="organiser.html" class="back-btn">← ZURÜCK ZUM ORGANIZER</a>
+
+        <div class="responsibilities">
+            <div class="responsibility-section">
+                <h3>🖥️ IT-Infrastruktur & Support</h3>
+                <ul>
+                    <li>Verantwortung für die Betreuung und Funktionsfähigkeit der IT-Arbeitsplätze sowie der lokalen IT-Systeme der Feuerwache</li>
+                    <li>First und Second Level Support für alle IT Angelegenheiten innerhalb der Feuerwehr</li>
+                    <li>Abstimmung und Begleitung von Arbeiten an Server-, Netzwerk- und Systemstrukturen der Feuerwache</li>
+                    <li>Analyse von IT-Problemlagen und Abstimmung von Lösungsstrategien</li>
+                    <li>Planung und Mitwirkung bei der Einführung neuer IT-Systeme</li>
+                    <li>Erstellen von Schulungsunterlagen für Mitarbeitende</li>
+                    <li>Angebotseinholung und Beschaffungswesen für fachspezifische Anwendungen</li>
+                </ul>
+            </div>
+
+            <div class="responsibility-section">
+                <h3>💾 Datenbanken & Arbeitstools</h3>
+                <ul>
+                    <li>Entwicklung und Betreuung von Datenbanken sowie digitale Arbeitstools für verschiedene Arbeitsbereiche der Feuerwehr</li>
+                </ul>
+            </div>
+
+            <div class="responsibility-section">
+                <h3>📡 Digitale Führungsmittel & Kommunikation</h3>
+                <ul>
+                    <li>Sicherstellung der Einsatzbereitschaft der digitalen Führungsmittel und der Funkkommunikation</li>
+                    <li>Betreuung der Alarmierungs- und Kommunikationssysteme der Feuerwehr sowie die Telekommunikationsstrukturen der Gerätehäuser</li>
+                </ul>
+            </div>
+
+            <div class="responsibility-section">
+                <h3>📋 Digitalisierung & Archivierung</h3>
+                <ul>
+                    <li>Verantwortung für die Digitalisierung von Einsatzunterlagen sowie für die Pflege digitaler Archiv- und Dokumentationsstrukturen</li>
+                </ul>
+            </div>
+
+            <div class="responsibility-section">
+                <h3>🚁 Drohnentechnik & Lagedarstellung</h3>
+                <ul>
+                    <li>Unterstützung bei der digitalen Lagedarstellung mittels Drohnentechnik und Betreuung der entsprechenden IT-Systeme</li>
+                </ul>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">HAUPTBEREICHE</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">11+</div>
+                    <div class="stat-label">AUFGABEN</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">ENGAGEMENT</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
