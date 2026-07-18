@@ -1,0 +1,6 @@
+theme: jekyll-theme-minimal
+title: Goose Organizer
+description: A sleek, sci-fi themed checklist and task organizer
+
+# Use index.html as the homepage
+index_pages: true
